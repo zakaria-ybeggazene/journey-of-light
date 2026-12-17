@@ -1,0 +1,28 @@
+# Dependencies and build output
+node_modules/
+dist/
+build/tmp/
+
+# Book texts and extracts: kept on this computer only (copyright)
+sources/
+content/v2/L_*.txt
+content/notes_raheeq.md
+
+# Raw 3D sources the game does not load (game_v2 uses assets/gltf, texw, sky/*.jpg)
+game_v2/assets/models/
+game_v2/assets/tex/
+game_v2/assets/glb/
+game_v2/assets/animals/
+game_v2/assets/sky/*.hdr
+
+# Superseded renders, and the copy of renders_v3 the deck builder reads
+renders_v2/
+decks_v2/img/
+
+# OS and editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.log
+~$*

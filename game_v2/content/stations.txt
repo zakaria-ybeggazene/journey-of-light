@@ -1,0 +1,50 @@
+# Journey of Light: the eras and the order of the stations.
+# Lines starting with "# " are notes. Read HOW-TO-EDIT.md before changing this file.
+#
+# [eras]      id     colour on the index screen
+# [stations]  file (in each language folder, without .md)   era   3D scene (code, do not change)   event?
+#             "event" is "yes" for a real event and "no" for a station that is not one
+#             (it is then left out of the "put the events in order" challenge).
+
+[eras]
+pre     #d9a441
+mecca   #c8553d
+hijra   #7a6cc4
+medina  #2e8b6e
+
+[stations]
+01-arabia         pre     arabia    yes
+02-elephant       pre     elephant  yes
+03-birth          pre     tents     yes
+04-youth          pre     caravan   yes
+05-kaaba          pre     kaaba     yes
+06-hira           mecca   hira      yes
+07-secret         mecca   house     yes
+08-public         mecca   safa      yes
+09-persecution    mecca   rock      yes
+10-habasha        mecca   sea       yes
+11-hamza          mecca   rows      yes
+12-boycott        mecca   valley    yes
+13-sorrow         mecca   night     yes
+14-taif           mecca   garden    yes
+15-tribes         mecca   market    yes
+16-isra           mecca   sky       yes
+17-aqaba          mecca   aqaba     yes
+18-hijra          hijra   thawr     yes
+19-medina         medina  mosque    yes
+20-badr           medina  badr      yes
+21-uhud           medina  uhud      yes
+22-trials         medina  wells     yes
+23-ahzab          medina  trench    yes
+24-mustaliq       medina  camp      yes
+25-hudaybiyah     medina  tree      yes
+26-letters        medina  letters   yes
+27-khaybar        medina  forts     yes
+28-mutah          medina  mutah     yes
+29-fath           medina  fath      yes
+30-hunayn         medina  hunayn    yes
+31-tabuk          medina  tabuk     yes
+32-wufud          medina  wufud     yes
+33-wada           medina  arafat    yes
+34-rafiq          medina  farewell  yes
+35-akhlaq         medina  virtues   no

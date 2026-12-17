@@ -1,0 +1,8 @@
+3D assets used in "رحلة النور" v2
+- Poly Haven (polyhaven.com), CC0: rocks, cliffs, shrubs, pottery, lamps, stools, textures, sky HDRIs.
+- Horse by Quaternius (poly.pizza/m/qvTrSG9pZF), CC0.
+- Camel by Poly by Google (poly.pizza/m/1IBKBalN1yt), CC-BY 3.0.
+- Elephant by Poly by Google (poly.pizza/m/cx0-TiCjDOx), CC-BY 3.0.
+- Mourning dove by Poly by Google (poly.pizza/m/1cF8DTp2sAi), CC-BY 3.0.
+- Palm tree by Poly by Google (poly.pizza/m/2RUnO1Yi99P), CC-BY 3.0.
+Characters, buildings and the Kaaba are modelled in code for this project.
