@@ -11,6 +11,9 @@ loading: Chargement du monde…
 note1: Selon l’usage des contenus islamiques, le Prophète ﷺ, ses épouses, ses enfants, les quatre califes et les anges ne sont jamais représentés. Le Prophète ﷺ est figuré par une lumière dorée ; sa famille, les califes et les grands Compagnons par des lumières plus petites ; les anges par des colonnes de lumière. Les autres personnes apparaissent sous forme de personnages simples.
 note2: Commandes : flèches ou Z Q S D (W A S D sur un clavier QWERTY) pour marcher, glisser pour tourner la caméra, cliquer sur le sol pour s’y rendre, ou le bouton « Suivant » pour avancer automatiquement. Maj pour courir. Quand une étape est ouverte, faites glisser la scène pour en faire le tour et utilisez la molette ou le pincement à deux doigts pour zoomer.
 resetView: Réinitialiser la vue
+viewScene: Voir la scène seule
+showText: ↑ Afficher le texte
+slidePanel: Glissez le panneau vers le bas pour voir la scène, vers le haut pour lire
 orbitTip: Faites glisser la scène pour en faire le tour ; molette pour zoomer
 orbitTipTouch: Faites glisser la scène pour en faire le tour ; pincez à deux doigts pour zoomer
 stars: Étoiles

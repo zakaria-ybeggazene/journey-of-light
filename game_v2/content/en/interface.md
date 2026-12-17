@@ -11,6 +11,9 @@ loading: Loading the world…
 note1: Following the practice of Islamic content, the Prophet ﷺ, his wives, his children, the four caliphs and the angels are never depicted. The Prophet ﷺ is shown as a golden light; his household, the caliphs and the senior Companions as smaller lights; the angels as columns of light. Everyone else appears as simple figures.
 note2: Controls: arrow keys or W A S D (Z Q S D on an AZERTY keyboard) to walk, drag to turn the camera, click the ground to go there, or press “Next” to walk on automatically. Shift to run. With a station open, drag the scene to look around it and use the mouse wheel or a two-finger pinch to zoom.
 resetView: Reset view
+viewScene: View the scene only
+showText: ↑ Show the text
+slidePanel: Slide the panel down to see the scene, up to read
 orbitTip: Drag the scene to look around it; use the wheel to zoom
 orbitTipTouch: Drag the scene to look around it; pinch with two fingers to zoom
 stars: Stars

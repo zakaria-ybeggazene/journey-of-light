@@ -200,6 +200,7 @@
     set('#srcBtn', 'src'); set('#close', 'close', 'aria-label'); set('#idxClose', 'closeX'); set('#index h2', 'idxTitle'); set('#order h2', 'orderTitle'); set('#orderHelp', 'orderHelp');
     set('#restart', 'restart'); set('#oCheck', 'check'); set('#oNew', 'newSet'); set('#oClose', 'close'); set('#sources h2', 'srcTitle'); set('#srcIntro', 'srcIntro'); set('#modelsH', 'models'); set('#creditsP', 'credits');
     set('#srcClose', 'close'); set('#resetView', 'resetView', 'aria-label'); set('#resetView', 'resetView', 'title');
+    set('#viewBtn', 'viewScene', 'aria-label'); set('#viewBtn', 'viewScene', 'title'); set('#showUI', 'showText'); set('#grip', 'slidePanel', 'aria-label'); set('#grip', 'slidePanel', 'title');
     set('#c', 'canvas', 'aria-label'); set('#start .modes', 'modesLbl', 'aria-label');
     set('#lblStars', 'stars'); set('#lblMotes', 'motes'); set('#transNote', 'translated');
     document.querySelectorAll('#tabs button').forEach(b => { b.textContent = t({ story: 'tStory', facts: 'tFacts', lessons: 'tLessons', quiz: 'tQuiz' }[b.dataset.t]); });

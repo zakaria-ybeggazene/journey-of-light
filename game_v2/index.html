@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--gold:#e8b85c;--gold2:#f6dca0;--ink:#fbf3e2;--deep:#120c1f;--panel:rgba(22,15,34,.92);--line:rgba(232,184,92,.35);--ok:#6fcf97;--bad:#e8806b}
+:root{--peek:80px;color-scheme:dark;--gold:#e8b85c;--gold2:#f6dca0;--ink:#fbf3e2;--deep:#120c1f;--panel:rgba(22,15,34,.92);--line:rgba(232,184,92,.35);--ok:#6fcf97;--bad:#e8806b}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);color:var(--ink);font:17px/1.75 "Noto Naskh Arabic",Amiri,serif}
 canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -78,7 +78,10 @@ h1,h2,h3{font-family:"Reem Kufi",sans-serif;font-weight:700;line-height:1.15;mar
 #ph{padding:16px 18px 10px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(232,184,92,.14),transparent)}
 #ph .meta{font-size:14px;color:var(--gold);display:flex;gap:12px;flex-wrap:wrap}
 #ph h2{font-size:clamp(26px,5vw,34px);color:var(--gold2);margin:4px 0 2px}
-#close,#resetView{position:absolute;top:10px;left:10px;width:44px;padding:0;font-size:22px;z-index:1}#resetView{left:62px;font-size:20px}#ph{padding-inline-end:116px}
+#close,#resetView,#viewBtn{position:absolute;top:10px;left:10px;width:44px;padding:0;font-size:22px;z-index:1}#resetView{left:62px;font-size:20px}#viewBtn{left:114px;display:grid;place-items:center}#viewBtn svg{width:24px;height:24px}#ph{padding-inline-end:168px}
+#grip{display:none}#grip,#ph,#hud button{-webkit-user-select:none;user-select:none}
+#showUI{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:11;font-size:18px;padding:8px 22px;box-shadow:0 0 26px rgba(246,220,160,.45);white-space:nowrap}
+body.viewOnly #hud{opacity:0;visibility:hidden}body.viewOnly #panel.open{transform:translateX(105%)}
 #tabs{display:flex;gap:6px;padding:10px 14px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
 #tabs button{flex:1;min-width:84px;font-size:15px}
 #tabs button[aria-selected=true]{background:rgba(232,184,92,.22);border-color:var(--gold)}
@@ -139,9 +142,9 @@ html[lang=en] #start h1,html[lang=fr] #start h1{font-size:clamp(38px,7vw,68px)}
 .langs button{min-height:36px;padding:2px 12px;font-size:15px}
 .langs button[aria-pressed=true]{background:rgba(232,184,92,.25);border-color:var(--gold)}
 #hudLangs{margin:0}
-html[dir=ltr] #close{left:auto;right:10px}html[dir=ltr] #resetView{left:auto;right:62px}html[dir=ltr] #index .x{left:auto;right:14px}
+html[dir=ltr] #close{left:auto;right:10px}html[dir=ltr] #resetView{left:auto;right:62px}html[dir=ltr] #viewBtn{left:auto;right:114px}html[dir=ltr] #index .x{left:auto;right:14px}
 /* with a station open, the controls stay usable: beside the panel on wide screens, above it (as a bottom sheet) on narrow ones */
-#hud{transition:right .45s cubic-bezier(.2,.8,.2,1),bottom .45s cubic-bezier(.2,.8,.2,1)}
+#hud{transition:right .45s cubic-bezier(.2,.8,.2,1),bottom .45s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility .3s}
 body.pOpen #enter,body.pOpen #hint{display:none}
 @media (min-width:901px){body.pOpen #hud{right:min(560px,100vw)}}
 @media (max-width:900px){
@@ -150,12 +153,20 @@ body.pOpen #enter,body.pOpen #hint{display:none}
   body.pOpen #hud{bottom:56vh;bottom:56dvh}body.pOpen #bar{display:none}
   body.pOpen #bottom{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;bottom:8px;padding-bottom:2px;scrollbar-width:thin}
   body.pOpen #bottom>*{flex:none}body.pOpen #prev{order:-2}body.pOpen #next{order:-1}
+  /* the sheet slides: drag the handle or the title bar down to a strip (peek) and back up */
+  #grip{display:grid;place-items:center;height:24px;touch-action:none;cursor:grab;flex:none}#grip i{display:block;width:46px;height:5px;border-radius:3px;background:rgba(246,220,160,.55)}
+  #ph{padding-top:4px;touch-action:none}#close,#resetView,#viewBtn{top:26px}
+  #panel.open.peek{transform:translateY(calc(100% - var(--peek)))}#panel.peek #ph .meta{display:none}#panel.peek #ph h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.pOpen.pPeek #hud{bottom:var(--peek)}body.viewOnly #panel.open{transform:translateY(105%)}
 }
+@media (max-width:600px){#close,#resetView,#viewBtn{width:40px}#close{left:8px}#resetView{left:54px}#viewBtn{left:100px}#ph{padding-inline-end:146px}
+  html[dir=ltr] #close{right:8px}html[dir=ltr] #resetView{right:54px}html[dir=ltr] #viewBtn{right:100px}}
 /* phones held sideways: too short for a bottom sheet, so the panel goes back to the side (game.js uses the same test for the camera offset) */
 @media (orientation:landscape) and (max-height:560px){
   #panel{top:0;bottom:0;height:auto;width:min(46vw,460px);transform:translateX(105%);border-top:0;border-inline-start:1px solid var(--line);border-radius:0;padding-bottom:0}
   #panel.open{transform:none}#ph{padding-top:10px;padding-bottom:6px}#ph h2{font-size:22px}#tabs{padding:6px 10px}#tabs button{min-height:36px;min-width:64px}
   body.pOpen #hud{bottom:0;right:min(46vw,460px)}body.pOpen #bar{display:none}
+  #grip{display:none}#ph{touch-action:auto}#close,#resetView,#viewBtn{top:10px}#panel.open.peek{transform:none}body.pOpen.pPeek #hud{bottom:0}body.viewOnly #panel.open{transform:translateX(105%)}
 }
 @media (prefers-reduced-motion:reduce){#panel,#hud{transition:none}#toast{transition:none}}
 </style>
@@ -202,8 +213,10 @@ body.pOpen #enter,body.pOpen #hint{display:none}
 </div>
 
 <aside id="panel" aria-live="polite">
+  <div id="grip" role="button" tabindex="0" aria-expanded="true" aria-label="اسحب اللوحة لأسفل لترى المشهد، ولأعلى لتقرأ"><i></i></div>
   <button id="close" aria-label="إغلاق">×</button>
   <button id="resetView" aria-label="إعادة المنظر" title="إعادة المنظر">⟲</button>
+  <button id="viewBtn" aria-label="شاهد المشهد وحده" title="شاهد المشهد وحده"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
   <div id="ph"><div class="meta"><span id="pNum"></span><span id="pWhen"></span><span id="pCount"></span></div><h2 id="pTitle"></h2></div>
   <div id="tabs" role="tablist">
     <button role="tab" data-t="story" aria-selected="true">الحكاية</button>
@@ -213,6 +226,7 @@ body.pOpen #enter,body.pOpen #hint{display:none}
   </div>
   <div id="pb"></div>
 </aside>
+<button id="showUI" class="gold hidden">↑ أظهر النص</button>
 
 <div id="index" class="hidden"><button class="x" id="idxClose">إغلاق ×</button><h2>محطات الرحلة</h2><div class="grid" id="idxGrid"></div></div>
 
@@ -244,8 +258,8 @@ body.pOpen #enter,body.pOpen #hint{display:none}
     if (l) { l.style.opacity = 1; l.innerHTML = 'هذا المتصفح لا يدعم الرسوم ثلاثية الأبعاد (WebGL 2). حدِّث المتصفح أو جرّب Chrome أو Safari أو Firefox.<br>This browser cannot show 3D graphics (WebGL 2). Please update it, or try Chrome, Safari or Firefox.<br>Ce navigateur ne peut pas afficher la 3D (WebGL 2). Mettez-le à jour, ou essayez Chrome, Safari ou Firefox.'; } }
   if (!ok) addEventListener('DOMContentLoaded', fail);
   addEventListener('error', function (e) { if (!window.__started && /WebGL|context/i.test(e.message || '')) fail(); }); })();</script>
-<script src="js/content.js?v=21"></script>
+<script src="js/content.js?v=22"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
-<script type="module" src="js/game.js?v=21"></script>
+<script type="module" src="js/game.js?v=22"></script>
 </body>
 </html>

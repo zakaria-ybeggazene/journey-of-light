@@ -97,7 +97,7 @@ All commands are run from `seerah_project/`.
 - **Cache busting:** the browser keeps old ES modules. After editing JS, bump `?v=N` everywhere it appears:
   - the `<script>` tags in `index.html`;
   - the cross-imports in `game.js` and `world.js`.
-  - It is currently `v=21`.
+  - It is currently `v=22`.
 - Content files are fetched with `cache: 'no-cache'`, so text edits show on reload.
 
 **Change the text** (stories, lessons, quizzes, verses, hadiths, gate titles, scene signs, buttons).
@@ -188,6 +188,10 @@ All commands are run from `seerah_project/`.
 - On wide screens, the panel sits on the right and `#hud` shrinks beside it (`body.pOpen`).
 - At 900 px wide or less, the panel is a bottom sheet (56vh), and the controls bar sits above it as one scrollable row, with Previous and Next first.
 - The camera view offset centres the scene in the free area. `camera.aspect` must be set to the full virtual frame, or the picture stretches.
+  - The offset is measured from where the panel really is (`getBoundingClientRect`), so it follows the slide, the peek and the scene-only view.
+- **Framing on phones.** A free area narrower than the desktop's (`FIT_REF`, width/height of the scene area beside the desktop panel) is fitted to show the same width of scene: the camera steps back up to `FIT_DIST` (1.6×), then `camera.fov` widens for the rest. Desktop and phones held sideways keep 50° and distance 25.
+- **Sliding the sheet.** Dragging the handle (`#grip`) or the title bar (`#ph`) slides the bottom sheet down to a strip with the title (`.peek`, height `--peek`), and the controls follow it down. A tap toggles; a quick flick or the halfway point decides.
+- **Scene only.** The eye button (`#viewBtn`) hides the panel and every control (`body.viewOnly`); «↑ أظهر النص» (`#showUI`) or Escape brings them back. Opening or closing a station resets both states.
 
 **Placement and collision.**
 - `world.js`'s `settle()` raycasts every crowd member, figure and walker, and moves anything that lands inside a solid or on water. Meshes marked `userData.noSolid` are ignored.

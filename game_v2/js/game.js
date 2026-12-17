@@ -1,9 +1,9 @@
 /* رحلة النور: اللعبة: اللاعب، الكاميرا، الواجهة، المحطات والاختبارات */
 import { THREE, scene, camera, renderer, composer, canvas, store, Q, applyQuality, resize, MAT, initMaterials, loadGLB, loadSkies,
-  setSky, updateSky, person, animatePerson, nur, pulses, lightOrbs, sparkSets, flags, manager, ORI, bloom, gtao } from './core.js?v=21';
+  setSky, updateSky, person, animatePerson, nur, pulses, lightOrbs, sparkSets, flags, manager, ORI, bloom, gtao } from './core.js?v=22';
 await window.CONTENT_READY; /* the texts in content/ (js/content.js) */
 const I18N = window.I18N, tx = I18N.t;
-import { buildWorld, walkers, ticks, mixers, ar } from './world.js?v=21';
+import { buildWorld, walkers, ticks, mixers, ar } from './world.js?v=22';
 
 const D = window.SEERAH, ST = D.stations, N = ST.length;
 const $ = s => document.querySelector(s);
@@ -51,12 +51,16 @@ scene.add(player);
 let yaw = 0, pitch = 0.32, dist = 9;
 /* while a station panel is open the camera orbits the scene: drag, wheel or pinch, and W/S/A/D (Z/S/Q/D) or the arrows */
 const PV = { yaw: 0, pitch: 0.34, dist: 25, moved: false };
+/* framing: a free area narrower than FIT_REF (width/height of the scene area beside the desktop panel) is fitted to it; FIT_DIST caps how far the camera steps back */
+const FIT_REF = 1.0, FIT_DIST = 1.6;
+const sideLayout = () => innerWidth > 900 || (innerWidth > innerHeight && innerHeight <= 560);
 function resetView() { PV.yaw = 0; PV.pitch = 0.34; PV.dist = 25; PV.moved = false; }
 const keys = {};
 /* movement uses the physical key position (e.code): W A S D on QWERTY = Z Q S D on AZERTY */
 const typing = () => { const a = document.activeElement; return a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA'); };
 addEventListener('keydown', e => { if (typing()) return; keys[e.code] = true; keys.shift = e.shiftKey;
   if ((e.key === 'Enter' || e.code === 'KeyE') && !$('#enter').classList.contains('hidden') && !panelOpen) openPanel(near);
+  if (e.key === 'Escape' && viewOnly) { setViewOnly(false); return; }
   if (e.key === 'Escape' && !$('#confirm').classList.contains('hidden')) { $('#confirm').classList.add('hidden'); return; }
   if (e.key === 'Escape') { closePanel(); ['#index', '#order', '#sources'].forEach(s => $(s).classList.add('hidden')); } });
 addEventListener('keyup', e => { keys[e.code] = false; keys.shift = e.shiftKey; });
@@ -112,11 +116,24 @@ $('#close').onclick = closePanel;
 $('#next').onclick = () => { const t = nearestT(); const i = near >= 0 ? near + 1 : tOf.findIndex(x => x > t + 0.001); walkTo(i < 0 ? N - 1 : i); };
 $('#prev').onclick = () => { const t = nearestT(); let i = -1; tOf.forEach((x, k) => { if (x < t - 0.001) i = k; }); if (near >= 0) i = near - 1; walkTo(Math.max(0, i)); };
 document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => renderTab(b.dataset.t));
-function openPanel(i) { if (i < 0) return; curSt = i; panelOpen = true; resetView(); document.body.classList.add('pOpen'); const s = ST[i];
+function openPanel(i) { if (i < 0) return; curSt = i; panelOpen = true; resetView(); setPeek(false); setViewOnly(false); document.body.classList.add('pOpen'); const s = ST[i];
   $('#pNum').textContent = tx('station') + ' ' + ar(i + 1) + ' ' + tx('of') + ' ' + ar(N); $('#pWhen').textContent = s.when; $('#pCount').textContent = ar(s.lessons.length) + ' ' + tx('nLessons') + (I18N.rtl ? '، ' : ', ') + ar(s.quiz.length) + ' ' + tx('nQs');
   $('#pTitle').textContent = s.title; $('#panel').classList.add('open'); renderTab('story'); chime([660, 990], 0.05);
   if (!store.get('orbitTip', false)) { store.set('orbitTip', true); setTimeout(() => toast(tx(matchMedia('(pointer:coarse)').matches ? 'orbitTipTouch' : 'orbitTip')), 900); } }
-function closePanel() { panelOpen = false; document.body.classList.remove('pOpen'); $('#panel').classList.remove('open'); }
+function closePanel() { panelOpen = false; setPeek(false); setViewOnly(false); document.body.classList.remove('pOpen'); $('#panel').classList.remove('open'); }
+/* the bottom sheet slides down to a strip with the title (peek), or the panel and controls hide to show only the scene (viewOnly) */
+let peek = false, viewOnly = false;
+function setPeek(v) { peek = v; $('#panel').classList.toggle('peek', v); document.body.classList.toggle('pPeek', v); $('#grip').setAttribute('aria-expanded', !v); }
+function setViewOnly(v) { viewOnly = v; document.body.classList.toggle('viewOnly', v); $('#showUI').classList.toggle('hidden', !v); if (v) $('#showUI').focus(); else if (panelOpen) $('#viewBtn').focus(); }
+$('#viewBtn').onclick = () => setViewOnly(true); $('#showUI').onclick = () => setViewOnly(false);
+{ const pan = $('#panel'), peekH = () => parseFloat(getComputedStyle(pan).getPropertyValue('--peek')) || 80; let gd = null;
+  const down = e => { if (sideLayout() || e.target.closest('button')) return; gd = { y: e.clientY, t: performance.now(), base: peek ? pan.offsetHeight - peekH() : 0, dy: 0 };
+    pan.style.transition = 'none'; e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); };
+  const move = e => { if (!gd) return; gd.dy = e.clientY - gd.y; pan.style.transform = `translateY(${Math.max(0, Math.min(pan.offsetHeight - peekH(), gd.base + gd.dy))}px)`; };
+  const up = () => { if (!gd) return; const { dy, t, base } = gd, v = dy / Math.max(1, performance.now() - t); gd = null; pan.style.transition = ''; pan.style.transform = '';
+    if (Math.abs(dy) < 6) setPeek(!peek); else if (Math.abs(v) > 0.5) setPeek(v > 0); else setPeek(base + dy > (pan.offsetHeight - peekH()) / 2); };
+  for (const el of [$('#grip'), $('#ph')]) { el.addEventListener('pointerdown', down); el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); }
+  $('#grip').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setPeek(!peek); } }); }
 $('#resetView').onclick = resetView;
 const LIGHT_NOTE = '<p class="light-note">' + tx('lightNote') + '</p>';
 let quizState = null;
@@ -199,7 +216,7 @@ $('#oNew').onclick = openOrder; $('#oClose').onclick = () => $('#order').classLi
 
 /* ---------- loop ---------- */
 const clock = new THREE.Clock(); let capture = false, started = false, lastSave = 0, hintShown = 0, frame = 0;
-let viewOff = 0, viewOffY = 0; const lookWant = new THREE.Vector3(), lookCur = new THREE.Vector3(), fwd = new THREE.Vector3(), rgt = new THREE.Vector3(), mv = new THREE.Vector3();
+let viewOff = 0, viewOffY = 0, fitCur = 1; const lookWant = new THREE.Vector3(), lookCur = new THREE.Vector3(), fwd = new THREE.Vector3(), rgt = new THREE.Vector3(), mv = new THREE.Vector3();
 let curNear = 0; setSky(gates[0].sky, true);
 function tick() {
   const dt = capture ? 1 / 30 : Math.min(0.05, clock.getDelta()), T = clock.elapsedTime;
@@ -233,17 +250,23 @@ function tick() {
   if (follow || goal) { const want = player.rotation.y + Math.PI; let d = want - yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); yaw += d * Math.min(1, 2 * dt); }
   let cy = yaw, cpi = pitch, cd = dist, base = player.position, by = 1.5; lookWant.set(player.position.x, player.position.y + 1.4, player.position.z);
   if (panelOpen) { const g = gates[curSt]; const dx = player.position.x - g.dio.x, dz = player.position.z - g.dio.z;
-    cy = Math.atan2(dx, dz) + 0.3 + PV.yaw; cpi = PV.pitch; cd = PV.dist; base = g.dio; by = 2; lookWant.set(g.dio.x, g.dio.y + 3.5, g.dio.z); }
+    cy = Math.atan2(dx, dz) + 0.3 + PV.yaw; cpi = PV.pitch; cd = PV.dist * Math.min(fitCur, FIT_DIST); base = g.dio; by = 2; lookWant.set(g.dio.x, g.dio.y + 3.5, g.dio.z); }
   lookCur.lerp(lookWant, Math.min(1, 4 * dt));
   const cp = new THREE.Vector3(base.x + Math.sin(cy) * Math.cos(cpi) * cd, base.y + by + Math.sin(cpi) * cd, base.z + Math.cos(cy) * Math.cos(cpi) * cd);
-  if (!panelOpen || PV.moved) { /* keep the camera out of hills and mountains: pull it in front of the first slope between player and camera */
+  if (!panelOpen || PV.moved || fitCur > 1.05) { /* keep the camera out of hills and mountains: pull it in front of the first slope between player and camera */
     const hills = []; gates.forEach(g => { if (!g.group.visible) return; if (!g.hills) { g.hills = []; g.group.traverse(o => { if (o.isMesh && o.userData.ground) g.hills.push(o); }); } hills.push(...g.hills); });
     if (hills.length) { const from = lookWant, dir = cp.clone().sub(from), len = dir.length(); camRay.set(from, dir.normalize()); camRay.far = len;
       const h = camRay.intersectObjects(hills, false)[0]; if (h) cp.copy(from).addScaledVector(dir, Math.max(1.5, h.distance - 0.6)); } }
   cp.y = Math.max(cp.y, hAt(cp.x, cp.z) + 1.2); camera.position.lerp(cp, Math.min(1, (panelOpen ? 3 : 6) * dt)); camera.lookAt(lookCur);
-  const wide = innerWidth > 900 || (innerWidth > innerHeight && innerHeight <= 560), pw = $('#panel').offsetWidth, ph = $('#panel').offsetHeight;
-  const wantOff = !capture && panelOpen && wide ? pw / 2 : 0, wantOffY = !capture && panelOpen && !wide ? ph / 2 : 0;
+  /* the part of the panel on screen (it slides, peeks or hides), measured where it really is */
+  const wide = sideLayout(), pr = $('#panel').getBoundingClientRect();
+  const wantOff = !capture && panelOpen && wide ? Math.max(0, Math.min(innerWidth, innerWidth - pr.left)) / 2 : 0, wantOffY = !capture && panelOpen && !wide ? Math.max(0, Math.min(innerHeight, innerHeight - pr.top)) / 2 : 0;
   viewOff += (wantOff - viewOff) * Math.min(1, 5 * dt); viewOffY += (wantOffY - viewOffY) * Math.min(1, 5 * dt);
+  /* narrow free area (a phone): show as much of the scene across as a desktop does, first by stepping back, then by widening the lens */
+  const fit = !capture && panelOpen ? Math.max(1, FIT_REF * (innerHeight + 2 * wantOffY) / Math.max(1, innerWidth - 2 * wantOff)) : 1;
+  fitCur += (fit - fitCur) * Math.min(1, 4 * dt);
+  const fov = 2 * Math.atan(Math.tan(25 * Math.PI / 180) * fitCur / Math.min(fitCur, FIT_DIST)) * 180 / Math.PI;
+  if (Math.abs(fov - camera.fov) > 0.05) { camera.fov = fov; camera.updateProjectionMatrix(); }
   /* the panel sits on the right in every language, so the scene is shifted left (or up on narrow screens) */
   if (viewOff > 0.5 || viewOffY > 0.5) { const fw = innerWidth + viewOff * 2, fh = innerHeight + viewOffY * 2; camera.aspect = fw / fh; camera.setViewOffset(fw, fh, viewOff * 2, viewOffY * 2, innerWidth, innerHeight); }
   else if (camera.view && camera.view.enabled) { camera.aspect = innerWidth / innerHeight; camera.clearViewOffset(); }
