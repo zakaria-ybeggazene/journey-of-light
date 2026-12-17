@@ -193,7 +193,7 @@
     };
 
     /* static page text */
-    document.title = t('title') + ' 2';
+    document.title = t('title');
     const set = (sel, k, attr) => { const e = document.querySelector(sel); if (!e) return; const v = t(k); if (attr) e.setAttribute(attr, v); else e.textContent = v; };
     set('#start h1', 'title'); set('#start .sub', 'sub'); set('#chooseTxt', 'choose'); set('#mKid', 'mKid'); set('#mAdult', 'mAdult'); set('#go', 'go'); set('#load', 'loading');
     set('#note1', 'note1'); set('#note2', 'note2'); set('#hint', 'hint'); set('#enter', 'enterSt'); set('#prev', 'prev'); set('#next', 'next'); set('#idx', 'idx');

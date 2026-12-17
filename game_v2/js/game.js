@@ -1,4 +1,4 @@
-/* رحلة النور 2: اللعبة: اللاعب، الكاميرا، الواجهة، المحطات والاختبارات */
+/* رحلة النور: اللعبة: اللاعب، الكاميرا، الواجهة، المحطات والاختبارات */
 import { THREE, scene, camera, renderer, composer, canvas, store, Q, applyQuality, resize, MAT, initMaterials, loadGLB, loadSkies,
   setSky, updateSky, person, animatePerson, nur, pulses, lightOrbs, sparkSets, flags, manager, ORI, bloom, gtao } from './core.js?v=20';
 await window.CONTENT_READY; /* the texts in content/ (js/content.js) */

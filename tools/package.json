@@ -11,5 +11,8 @@
   "license": "ISC",
   "dependencies": {
     "@gltf-transform/cli": "^3.10.1"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
   }
 }

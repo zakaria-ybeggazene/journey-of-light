@@ -1,4 +1,4 @@
-# Deploying “Journey of Light 2” (رحلة النور 2)
+# Deploying “Journey of Light” (رحلة النور)
 
 The game is a plain static website: HTML, JavaScript, images and 3D models. It needs no server-side code, no database and no Python. Everything it uses (three.js, the fonts, the models and textures) is bundled, so it doesn’t depend on any outside website.
 

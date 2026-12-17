@@ -163,6 +163,11 @@ All commands are run from `seerah_project/`.
 - Phones and browsers: tested in Chromium (phone and desktop sizes), WebKit through Playwright (iPhone 13 portrait and landscape, iPad, desktop) and the installed Firefox through puppeteer-core. Playwright's own Firefox build can't launch on this PC ("spawn UNKNOWN"). Not tested on a real phone.
 - Touch phones (`pointer:coarse` and a screen under 820 px) start in light quality with a smaller pixel ratio and shadow map (`phone` in `core.js`). Phones held sideways (landscape, 560 px tall or less) use the side panel, not the bottom sheet; the CSS media query and `wide` in `game.js` must stay in step.
 
+**Title, icons and link previews.**
+- v2 is the main game: the tab title is the interface `title` alone («رحلة النور», "Journey of Light", "Le Voyage de la Lumière"), with no "2".
+- `game_v2/favicon.svg` (a golden light under a pointed arch) is the source of every icon. `node tools/make_icons.js` (after `npm install` in `tools/`; it drives the installed Edge or Chrome) regenerates `favicon.ico`, the PNG icons, `apple-touch-icon.png`, the maskable icon and `og-image.jpg` (station 29 render with the title).
+- `site.webmanifest` and the `<!--icons-->` block in `index.html` link them; `build.js` copies them to `dist/web` and puts the SVG inline in the single file. The `og:` tags use absolute `https://seerah.ybeggazene.com/` URLs.
+
 **Hosted preview.**
 - Artifact: `77c79aba-f7a2-464b-b4cf-40cad8367af9`, title «رحلة النور 2», private to the owner.
 - It is published from `game_v2/` files: `index.html`, `check.html`, `js/`, `content/`, `assets/` (gltf, texw, sky).

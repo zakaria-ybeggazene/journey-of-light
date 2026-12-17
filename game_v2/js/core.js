@@ -1,4 +1,4 @@
-/* رحلة النور 2: المحرّك: العارض، المؤثرات، السماء، الأرض، المواد، الشخصيات، المباني */
+/* رحلة النور: المحرّك: العارض، المؤثرات، السماء، الأرض، المواد، الشخصيات، المباني */
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';

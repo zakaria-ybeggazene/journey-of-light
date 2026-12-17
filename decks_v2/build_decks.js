@@ -1,4 +1,4 @@
-// رحلة النور 2: three Arabic (RTL) decks built from ../game_v2/data.js.
+// رحلة النور: three Arabic (RTL) decks built from ../game_v2/data.js.
 // Slide art = renders of the game's 3D dioramas (img/stNN.jpg). The Prophet ﷺ, his household, the caliphs,
 // the companions promised paradise and the angels appear only as light.
 const fs = require('fs'), path = require('path'), vm = require('vm');

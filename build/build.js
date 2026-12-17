@@ -1,4 +1,4 @@
-// Builds two packages of رحلة النور 2 from ../game_v2, with no internet or CDN dependency:
+// Builds two packages of رحلة النور from ../game_v2, with no internet or CDN dependency:
 //   dist/web/                    a folder to upload to any static host (subdomain, new domain, GitHub Pages, Netlify…)
 //   dist/Journey-of-Light.html   one self-contained file: double-click to play offline in any modern browser
 // Usage:  node build.js      (or double-click rebuild.cmd / rebuild.command / rebuild.sh in the project folder)
@@ -51,7 +51,8 @@ fs.writeFileSync(W + '/game.bundle.js', bundle);
 for (const s of scripts) { mk(path.dirname(W + '/' + s)); fs.copyFileSync(SRC + '/' + s, W + '/' + s); }
 mk(W + '/fonts'); fs.writeFileSync(W + '/fonts/fonts.css', fontsCss.replace(/url\(fonts\//g, 'url('));
 for (const f of fs.readdirSync(path.join(__dirname, 'fonts'))) if (f.endsWith('.woff2')) fs.copyFileSync(path.join(__dirname, 'fonts', f), W + '/fonts/' + f);
-for (const a of [...assets, ...content, 'check.html']) { mk(path.dirname(W + '/' + a)); fs.copyFileSync(SRC + '/' + a, W + '/' + a); }
+const icons = ['favicon.ico', 'favicon.svg', 'favicon-96x96.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'site.webmanifest', 'og-image.jpg'];
+for (const a of [...assets, ...content, ...icons, 'check.html']) { mk(path.dirname(W + '/' + a)); fs.copyFileSync(SRC + '/' + a, W + '/' + a); }
 
 /* 3b. single file: fonts as data URLs, assets as base64 turned into blob URLs at start-up */
 const esc = s => s.replace(/<\/script/gi, '<\\/script');
@@ -59,7 +60,7 @@ const MIME = { '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'imag
 const css = fontsCss.replace(/url\((fonts\/[^)]+\.woff2)\)/g, (m, f) => `url(data:font/woff2;base64,${rd(path.join(__dirname, f), null).toString('base64')})`);
 const raw = {}; for (const a of assets) if (!a.endsWith('.txt')) raw[a] = [MIME[path.extname(a)], rd(SRC + '/' + a, null).toString('base64')];
 const embed = `window.__EMBED={};(function(R){for(var k in R){var b=atob(R[k][1]),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);window.__EMBED[k]=URL.createObjectURL(new Blob([u],{type:R[k][0]}));}})(${JSON.stringify(raw)});`;
-const single = page.replace('<!--FONTS-->', () => `<style>\n${css}\n</style>`)
+const single = page.replace(/<!--icons-->[\s\S]*?<!--\/icons-->/, () => `<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,${rd(SRC + '/favicon.svg', null).toString('base64')}">`).replace('<!--FONTS-->', () => `<style>\n${css}\n</style>`)
   .replace('<!--SCRIPTS-->', () => `<script>${embed}</script>\n<script>window.__CONTENT=${esc(JSON.stringify(Object.fromEntries(content.map(c => [c, rd(SRC + '/' + c)]))))};</script>\n` + scripts.map(s => `<script>\n${esc(rd(SRC + '/' + s))}\n</script>`).join('\n') + `\n<script type="module">\n${esc(bundle)}\n</script>`);
 fs.writeFileSync(OUT + '/Journey-of-Light.html', single);
 
@@ -72,6 +73,9 @@ fs.rmSync(TMP, { recursive: true, force: true });
 fs.writeFileSync(W + '/.htaccess', `AddType image/webp .webp
 AddType font/woff2 .woff2
 AddType application/json .json
+AddType application/manifest+json .webmanifest
+AddType image/x-icon .ico
+AddType image/svg+xml .svg
 AddType text/markdown;charset=utf-8 .md
 AddDefaultCharset utf-8
 <IfModule mod_expires.c>
