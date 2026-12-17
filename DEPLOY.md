@@ -34,7 +34,7 @@ One-time setup in the Cloudflare dashboard:
 
 To update the game afterwards: commit and push to `main`. If the content check fails, the build stops and the old version stays online; the error is in the deployment log.
 
-The build also writes `_headers`, which Cloudflare reads: models, textures and fonts are cached; the texts in `content/` and the game code are always re-checked (a quick "not modified" answer when nothing changed), so an update reaches every player on their next visit.
+The build also writes `_headers`, which Cloudflare reads: models, textures and fonts are cached; the texts in `content/` are always re-checked, and the game code is linked with a fingerprint of its content (`game.bundle.js?v=…`), so an update reaches every player on their next visit even though Cloudflare keeps `.js` files for 4 hours.
 
 ## Option 1: Offline file
 

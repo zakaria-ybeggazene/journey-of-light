@@ -43,8 +43,10 @@ const fontsCss = rd(path.join(__dirname, 'fonts/fonts.css'));
 
 /* 3a. web folder */
 const W = OUT + '/web';
+/* each script URL carries a fingerprint of its content, so a new version is fetched at once even where a CDN caches .js for hours */
+const fp = t => require('crypto').createHash('sha256').update(t).digest('hex').slice(0, 10);
 fs.writeFileSync(W + '/index.html', page.replace('<!--FONTS-->', '<link rel="stylesheet" href="fonts/fonts.css">')
-  .replace('<!--SCRIPTS-->', scripts.map(s => `<script src="${s}"></script>`).join('\n') + '\n<script type="module" src="game.bundle.js"></script>'));
+  .replace('<!--SCRIPTS-->', scripts.map(s => `<script src="${s}?v=${fp(rd(SRC + '/' + s))}"></script>`).join('\n') + `\n<script type="module" src="game.bundle.js?v=${fp(bundle)}"></script>`));
 fs.writeFileSync(W + '/game.bundle.js', bundle);
 for (const s of scripts) { mk(path.dirname(W + '/' + s)); fs.copyFileSync(SRC + '/' + s, W + '/' + s); }
 mk(W + '/fonts'); fs.writeFileSync(W + '/fonts/fonts.css', fontsCss.replace(/url\(fonts\//g, 'url('));
@@ -79,12 +81,8 @@ AddDefaultCharset utf-8
   ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>
 `);
-/* Cloudflare Pages / Netlify: cache the heavy files, always revalidate the editable texts and the code (its names carry no version) */
-fs.writeFileSync(W + '/_headers', `/game.bundle.js
-  Cache-Control: no-cache
-/js/*
-  Cache-Control: no-cache
-/assets/*
+/* Cloudflare Pages / Netlify: cache the heavy files, always revalidate the editable texts (the code has fingerprinted URLs, see fp) */
+fs.writeFileSync(W + '/_headers', `/assets/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
