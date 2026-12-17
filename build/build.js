@@ -79,6 +79,14 @@ AddDefaultCharset utf-8
   ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>
 `);
+/* Cloudflare Pages / Netlify: cache the heavy files, always revalidate the editable texts */
+fs.writeFileSync(W + '/_headers', `/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/content/*
+  Cache-Control: no-cache
+`);
 const readme = `رحلة النور | Journey of Light | Le Voyage de la Lumière
 ==========================================================
 

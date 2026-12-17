@@ -31,7 +31,9 @@ export const scene = new THREE.Scene();
 export const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.2, 900);
 scene.fog = new THREE.FogExp2(0xd9c4a0, 0.006);
 
-export const Q = { level: store.get('quality', 'high') };
+/* الهواتف والأجهزة اللمسية الصغيرة تبدأ بالجودة الخفيفة ما لم يختر اللاعب غيرها */
+export const phone = matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 820;
+export const Q = { level: store.get('quality', phone ? 'low' : 'high') };
 export const composer = new EffectComposer(renderer);
 const renderPass = new RenderPass(scene, camera);
 composer.addPass(renderPass);
@@ -50,9 +52,9 @@ const smaa = new SMAAPass(innerWidth, innerHeight);
 composer.addPass(smaa);
 export function applyQuality() {
   const hi = Q.level === 'high';
-  renderer.setPixelRatio(hi ? Math.min(devicePixelRatio, 1.75) : 1);
+  renderer.setPixelRatio(hi ? Math.min(devicePixelRatio, phone ? 1.5 : 1.75) : Math.min(devicePixelRatio, phone ? 1.25 : 1));
   gtao.enabled = hi; smaa.enabled = true;
-  sun.shadow.mapSize.set(hi ? 4096 : 2048, hi ? 4096 : 2048);
+  const sm = hi && !phone ? 4096 : 2048; sun.shadow.mapSize.set(sm, sm);
   if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; }
   resize();
 }

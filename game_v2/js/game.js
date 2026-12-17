@@ -1,9 +1,9 @@
 /* رحلة النور 2: اللعبة: اللاعب، الكاميرا، الواجهة، المحطات والاختبارات */
 import { THREE, scene, camera, renderer, composer, canvas, store, Q, applyQuality, resize, MAT, initMaterials, loadGLB, loadSkies,
-  setSky, updateSky, person, animatePerson, nur, pulses, lightOrbs, sparkSets, flags, manager, ORI, bloom, gtao } from './core.js?v=19';
+  setSky, updateSky, person, animatePerson, nur, pulses, lightOrbs, sparkSets, flags, manager, ORI, bloom, gtao } from './core.js?v=20';
 await window.CONTENT_READY; /* the texts in content/ (js/content.js) */
 const I18N = window.I18N, tx = I18N.t;
-import { buildWorld, walkers, ticks, mixers, ar } from './world.js?v=19';
+import { buildWorld, walkers, ticks, mixers, ar } from './world.js?v=20';
 
 const D = window.SEERAH, ST = D.stations, N = ST.length;
 const $ = s => document.querySelector(s);
@@ -115,7 +115,7 @@ document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => renderT
 function openPanel(i) { if (i < 0) return; curSt = i; panelOpen = true; resetView(); document.body.classList.add('pOpen'); const s = ST[i];
   $('#pNum').textContent = tx('station') + ' ' + ar(i + 1) + ' ' + tx('of') + ' ' + ar(N); $('#pWhen').textContent = s.when; $('#pCount').textContent = ar(s.lessons.length) + ' ' + tx('nLessons') + (I18N.rtl ? '، ' : ', ') + ar(s.quiz.length) + ' ' + tx('nQs');
   $('#pTitle').textContent = s.title; $('#panel').classList.add('open'); renderTab('story'); chime([660, 990], 0.05);
-  if (!store.get('orbitTip', false)) { store.set('orbitTip', true); setTimeout(() => toast(tx('orbitTip')), 900); } }
+  if (!store.get('orbitTip', false)) { store.set('orbitTip', true); setTimeout(() => toast(tx(matchMedia('(pointer:coarse)').matches ? 'orbitTipTouch' : 'orbitTip')), 900); } }
 function closePanel() { panelOpen = false; document.body.classList.remove('pOpen'); $('#panel').classList.remove('open'); }
 $('#resetView').onclick = resetView;
 const LIGHT_NOTE = '<p class="light-note">' + tx('lightNote') + '</p>';
@@ -241,7 +241,7 @@ function tick() {
     if (hills.length) { const from = lookWant, dir = cp.clone().sub(from), len = dir.length(); camRay.set(from, dir.normalize()); camRay.far = len;
       const h = camRay.intersectObjects(hills, false)[0]; if (h) cp.copy(from).addScaledVector(dir, Math.max(1.5, h.distance - 0.6)); } }
   cp.y = Math.max(cp.y, hAt(cp.x, cp.z) + 1.2); camera.position.lerp(cp, Math.min(1, (panelOpen ? 3 : 6) * dt)); camera.lookAt(lookCur);
-  const wide = innerWidth > 900, pw = $('#panel').offsetWidth, ph = $('#panel').offsetHeight;
+  const wide = innerWidth > 900 || (innerWidth > innerHeight && innerHeight <= 560), pw = $('#panel').offsetWidth, ph = $('#panel').offsetHeight;
   const wantOff = !capture && panelOpen && wide ? pw / 2 : 0, wantOffY = !capture && panelOpen && !wide ? ph / 2 : 0;
   viewOff += (wantOff - viewOff) * Math.min(1, 5 * dt); viewOffY += (wantOffY - viewOffY) * Math.min(1, 5 * dt);
   /* the panel sits on the right in every language, so the scene is shifted left (or up on narrow screens) */
@@ -280,7 +280,7 @@ addEventListener('resize', () => resize());
 
 /* start */
 const go = $('#go'); go.disabled = false; if (done.size || motes) $('#restart').classList.remove('hidden'); $('#load').textContent = done.size ? tx('resume')(ar(done.size), ar(N)) : tx('ready');
-go.onclick = () => { initAudio(); $('#start').classList.add('hidden'); $('#hud').classList.remove('hidden'); started = true; };
+go.onclick = () => { initAudio(); $('#start').classList.add('hidden'); $('#hud').classList.remove('hidden'); started = true; window.__started = true; };
 window.__nur = { ST, gates, player, camera, scene, teleport, openPanel, setSky, W, renderer };
 
 /* capture mode (slide renders): open with #shots on the local save server */

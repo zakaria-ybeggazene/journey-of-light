@@ -12,6 +12,30 @@ Double-click `rebuild.cmd` (Windows), `rebuild.command` (Mac) or `rebuild.sh` (L
 | `Journey-of-Light-web.zip` (= the `web/` folder) | 16 MB | **For putting the game online** on your domain or a subdomain. |
 | `Journey-of-Light.html` | 26 MB | The same single file as in the offline zip. |
 
+## Current setup: seerah.ybeggazene.com (Cloudflare Pages, from GitHub)
+
+The code is on GitHub at `zakaria-ybeggazene/journey-of-light` (public; the book texts in `sources/` are not uploaded). Cloudflare Pages rebuilds and publishes the site on every push to `main`, the same way as zakaria.ybeggazene.com.
+
+One-time setup in the Cloudflare dashboard:
+1. *Workers & Pages* → *Create* → *Pages* → *Import an existing Git repository* → pick `journey-of-light` (give the Cloudflare GitHub app access to it if asked).
+2. Build settings:
+
+   | Setting | Value |
+   |---|---|
+   | Production branch | `main` |
+   | Framework preset | None |
+   | Build command | `cd build && npm ci && node build.js` |
+   | Build output directory | `dist/web` |
+   | Root directory | (leave empty) |
+
+   Node.js 22 is picked up from `.nvmrc`.
+3. *Save and Deploy*. The first build takes about a minute; you get `https://journey-of-light.pages.dev` (or similar).
+4. Project → *Custom domains* → *Set up a custom domain* → `seerah.ybeggazene.com`. The DNS is already on Cloudflare, so it adds the record itself. The `*` wildcard record does not get in the way: a named record wins over it.
+
+To update the game afterwards: commit and push to `main`. If the content check fails, the build stops and the old version stays online; the error is in the deployment log.
+
+The build also writes `_headers`, which Cloudflare reads: models, textures and fonts are cached, and the texts in `content/` are always re-checked so text edits show at once.
+
 ## Option 1: Offline file
 
 1. Send people `Journey-of-Light-offline.zip` by email, a shared drive, a USB stick, or a download link on your site.

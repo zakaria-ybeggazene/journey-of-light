@@ -12,6 +12,7 @@ note1: Selon l’usage des contenus islamiques, le Prophète ﷺ, ses épouses, 
 note2: Commandes : flèches ou Z Q S D (W A S D sur un clavier QWERTY) pour marcher, glisser pour tourner la caméra, cliquer sur le sol pour s’y rendre, ou le bouton « Suivant » pour avancer automatiquement. Maj pour courir. Quand une étape est ouverte, faites glisser la scène pour en faire le tour et utilisez la molette ou le pincement à deux doigts pour zoomer.
 resetView: Réinitialiser la vue
 orbitTip: Faites glisser la scène pour en faire le tour ; molette pour zoomer
+orbitTipTouch: Faites glisser la scène pour en faire le tour ; pincez à deux doigts pour zoomer
 stars: Étoiles
 motes: Lumières
 hint: Approchez-vous de l’arche lumineuse pour entrer dans l’étape

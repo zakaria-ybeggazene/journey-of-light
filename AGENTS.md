@@ -97,7 +97,7 @@ All commands are run from `seerah_project/`.
 - **Cache busting:** the browser keeps old ES modules. After editing JS, bump `?v=N` everywhere it appears:
   - the `<script>` tags in `index.html`;
   - the cross-imports in `game.js` and `world.js`.
-  - It is currently `v=19`.
+  - It is currently `v=20`.
 - Content files are fetched with `cache: 'no-cache'`, so text edits show on reload.
 
 **Change the text** (stories, lessons, quizzes, verses, hadiths, gate titles, scene signs, buttons).
@@ -152,9 +152,16 @@ All commands are run from `seerah_project/`.
   - `dist/Journey-of-Light.html`: about 27 MB, everything embedded:
     - assets as base64 blobs via `window.__EMBED` and `manager.setURLModifier`;
     - texts in `window.__CONTENT`;
-  - `dist/web/`: static site with `content/`, `check.html`, local fonts, no CDN, and an `.htaccess`;
+  - `dist/web/`: static site with `content/`, `check.html`, local fonts, no CDN, an `.htaccess` and a Cloudflare `_headers`;
   - `README.txt` and two zips, written by a small Node zip writer (no Python needed).
 - If a test server is still serving `dist/`, the build empties it rather than deleting it, to avoid EBUSY.
+
+**Git and the live site.**
+- `seerah_project/` is the git repo: public on GitHub as `zakaria-ybeggazene/journey-of-light`, branch `main`.
+- `.gitignore` keeps out `sources/` and the book extracts (`content/v2/L_*.txt`, `content/notes_raheeq.md`) for copyright, plus `dist/`, `node_modules/`, the raw 3D sources the game doesn't load, `renders_v2/` and `decks_v2/img/`. Never commit book texts.
+- Live at `https://seerah.ybeggazene.com`: Cloudflare Pages builds each push to `main` with `cd build && npm ci && node build.js` and serves `dist/web`. Setup steps are in `DEPLOY.md`.
+- Phones and browsers: tested in Chromium (phone and desktop sizes), WebKit through Playwright (iPhone 13 portrait and landscape, iPad, desktop) and the installed Firefox through puppeteer-core. Playwright's own Firefox build can't launch on this PC ("spawn UNKNOWN"). Not tested on a real phone.
+- Touch phones (`pointer:coarse` and a screen under 820 px) start in light quality with a smaller pixel ratio and shadow map (`phone` in `core.js`). Phones held sideways (landscape, 560 px tall or less) use the side panel, not the bottom sheet; the CSS media query and `wide` in `game.js` must stay in step.
 
 **Hosted preview.**
 - Artifact: `77c79aba-f7a2-464b-b4cf-40cad8367af9`, title «رحلة النور 2», private to the owner.

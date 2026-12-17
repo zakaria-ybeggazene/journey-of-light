@@ -12,6 +12,7 @@ note1: Following the practice of Islamic content, the Prophet ﷺ, his wives, hi
 note2: Controls: arrow keys or W A S D (Z Q S D on an AZERTY keyboard) to walk, drag to turn the camera, click the ground to go there, or press “Next” to walk on automatically. Shift to run. With a station open, drag the scene to look around it and use the mouse wheel or a two-finger pinch to zoom.
 resetView: Reset view
 orbitTip: Drag the scene to look around it; use the wheel to zoom
+orbitTipTouch: Drag the scene to look around it; pinch with two fingers to zoom
 stars: Stars
 motes: Lights
 hint: Walk up to the glowing arch to enter the station
