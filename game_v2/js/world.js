@@ -1,7 +1,7 @@
 /* رحلة النور: العالم: الأرض، الطريق، البوابات، المشاهد الخمسة والثلاثون */
 import { THREE, scene, MAT, M, at, mesh, boxW, cylW, sph, model, instModel, nur, prophet, pure, beam, person,
   ringList, blockList, scatterList, crowd as makeCrowd, house, kaaba, idol, tent, palisade, banner, torch, well, dhow, fort, mountain, cave,
-  textSprite, terrainMaterial, rnd, GLB, flags, pbr } from './core.js?v=20';
+  textSprite, terrainMaterial, rnd, GLB, flags, pbr } from './core.js?v=21';
 
 export const SP = 48;
 export const SKYOF = { arabia: 'noon', elephant: 'dawn', tents: 'noon', caravan: 'sunset', kaaba: 'noon', hira: 'night', house: 'sunset', safa: 'noon',

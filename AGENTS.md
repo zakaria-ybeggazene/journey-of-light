@@ -97,7 +97,7 @@ All commands are run from `seerah_project/`.
 - **Cache busting:** the browser keeps old ES modules. After editing JS, bump `?v=N` everywhere it appears:
   - the `<script>` tags in `index.html`;
   - the cross-imports in `game.js` and `world.js`.
-  - It is currently `v=20`.
+  - It is currently `v=21`.
 - Content files are fetched with `cache: 'no-cache'`, so text edits show on reload.
 
 **Change the text** (stories, lessons, quizzes, verses, hadiths, gate titles, scene signs, buttons).

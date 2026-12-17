@@ -244,8 +244,8 @@ body.pOpen #enter,body.pOpen #hint{display:none}
     if (l) { l.style.opacity = 1; l.innerHTML = 'هذا المتصفح لا يدعم الرسوم ثلاثية الأبعاد (WebGL 2). حدِّث المتصفح أو جرّب Chrome أو Safari أو Firefox.<br>This browser cannot show 3D graphics (WebGL 2). Please update it, or try Chrome, Safari or Firefox.<br>Ce navigateur ne peut pas afficher la 3D (WebGL 2). Mettez-le à jour, ou essayez Chrome, Safari ou Firefox.'; } }
   if (!ok) addEventListener('DOMContentLoaded', fail);
   addEventListener('error', function (e) { if (!window.__started && /WebGL|context/i.test(e.message || '')) fail(); }); })();</script>
-<script src="js/content.js?v=20"></script>
+<script src="js/content.js?v=21"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
-<script type="module" src="js/game.js?v=20"></script>
+<script type="module" src="js/game.js?v=21"></script>
 </body>
 </html>

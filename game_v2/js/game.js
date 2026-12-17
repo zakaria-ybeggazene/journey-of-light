@@ -1,9 +1,9 @@
 /* رحلة النور: اللعبة: اللاعب، الكاميرا، الواجهة، المحطات والاختبارات */
 import { THREE, scene, camera, renderer, composer, canvas, store, Q, applyQuality, resize, MAT, initMaterials, loadGLB, loadSkies,
-  setSky, updateSky, person, animatePerson, nur, pulses, lightOrbs, sparkSets, flags, manager, ORI, bloom, gtao } from './core.js?v=20';
+  setSky, updateSky, person, animatePerson, nur, pulses, lightOrbs, sparkSets, flags, manager, ORI, bloom, gtao } from './core.js?v=21';
 await window.CONTENT_READY; /* the texts in content/ (js/content.js) */
 const I18N = window.I18N, tx = I18N.t;
-import { buildWorld, walkers, ticks, mixers, ar } from './world.js?v=20';
+import { buildWorld, walkers, ticks, mixers, ar } from './world.js?v=21';
 
 const D = window.SEERAH, ST = D.stations, N = ST.length;
 const $ = s => document.querySelector(s);
